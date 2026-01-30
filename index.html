@@ -1,0 +1,924 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCT FORHAD VIP PREDICTOR</title>
+    <style>
+        /* ===== NEW MODERN UI ===== */
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #ff0080;
+            --accent-light: #ff8c00;
+            --success: #00ff88;
+            --warning: #ffcc00;
+            --danger: #ff6b6b;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --text: #ffffff;
+            --text-light: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+        }
+        
+        /* ===== NEW LOGIN PAGE ===== */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-page::before {
+            content: '';
+            position: absolute;
+            width: 300%;
+            height: 300%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+            animation: rotate 30s infinite linear;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 0 15px;
+        }
+        
+        .login-card {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 35px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        
+        .login-header {
+            margin-bottom: 25px;
+        }
+        
+        .login-logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 128, 0.3));
+        }
+        
+        .login-title {
+            color: var(--text);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .login-subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .device-code-box {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            border: 2px solid rgba(102, 126, 234, 0.5);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .device-code-box:hover {
+            transform: translateY(-2px);
+            border-color: rgba(102, 126, 234, 0.8);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+        
+        .device-code-label {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .device-code-value {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: 1px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+        
+        .copy-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .temp-access-alert {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(21, 128, 61, 0.2));
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        
+        .temp-access-alert h3 {
+            color: var(--success);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .temp-access-alert p {
+            color: var(--text);
+            font-size: 0.8rem;
+            margin: 2px 0;
+        }
+        
+        .login-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            color: var(--text-light);
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: left;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--accent), var(--accent-light));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 0, 128, 0.3);
+        }
+        
+        .telegram-section {
+            margin-top: 20px;
+        }
+        
+        .telegram-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #0088cc, #00aced);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .telegram-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.3);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .feature-text {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .error-message {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        
+        .credit-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-light);
+            font-size: 0.75rem;
+        }
+        
+        .credit-link {
+            color: #8b5cf6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* ===== NEW GAME SELECTION PAGE ===== */
+        .game-selection-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-selection-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 0 15px;
+        }
+        
+        .game-selection-card {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 35px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .game-title {
+            color: var(--text);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #8b5cf6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .game-subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        
+        .user-info-box {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .user-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 6px 0;
+            color: var(--text);
+            font-size: 0.85rem;
+        }
+        
+        .user-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .user-value {
+            color: #8b5cf6;
+            font-weight: 700;
+        }
+        
+        .expiry-value {
+            color: var(--success);
+            font-weight: 700;
+        }
+        
+        .session-alert {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.2));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fbbf24;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        
+        .game-options {
+            display: grid;
+            gap: 12px;
+            margin: 25px 0;
+        }
+        
+        .game-option {
+            background: linear-gradient(45deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+        }
+        
+        .game-option:hover {
+            background: linear-gradient(45deg, rgba(139, 92, 246, 0.4), rgba(59, 130, 246, 0.4));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+        }
+        
+        .game-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .game-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #a5b4fc;
+        }
+        
+        .game-desc {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        
+        /* ===== GAME PAGE PREDICTION BOX ===== */
+        .game-page {
+            background: #f0f0f0;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .iframe-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* প্রেডিকশন ওভারলে */
+        .prediction-overlay {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 280px;
+            height: 260px;
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 12px;
+            border: 2px solid #0088ff;
+            box-shadow: 
+                inset 0 0 12px rgba(0, 120, 255, 0.5),
+                0 0 15px rgba(0, 100, 255, 0.4);
+            z-index: 10000;
+            overflow: hidden;
+            cursor: move;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+        
+        /* বিশ্লেষণ মোডে - হাইট কমানো */
+        .prediction-overlay.analysis-mode {
+            width: 280px;
+            height: 380px; /* 410px থেকে 380px করা হয়েছে */
+        }
+        
+        .overlay-content {
+            padding: 12px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        /* Period Display Section */
+        .period-section {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            z-index: 1000;
+        }
+        
+        .period-icon {
+            font-size: 0.7rem;
+            color: #FFD700;
+        }
+        
+        .period-text {
+            font-size: 0.65rem;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            margin-right: 2px;
+        }
+        
+        .period-number {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #00FF00;
+            font-family: 'Courier New', monospace;
+            min-width: 30px;
+            text-align: right;
+            text-shadow: 0 0 3px rgba(0, 255, 0, 0.5);
+        }
+        
+        .mode-indicator {
+            text-align: center;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+            color: #FFA500;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .time-display {
+            font-size: 0.8rem;
+            color: #FFA500;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+        }
+        
+        /* Main prediction */
+        .prediction-display {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 8px 0;
+        }
+        
+        .prediction-text {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            margin-bottom: 4px;
+        }
+        
+        .chance-text {
+            font-size: 1rem;
+            color: #00FF88;
+            font-weight: bold;
+            text-shadow: 0 0 6px rgba(0, 255, 136, 0.7);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .countdown {
+            font-size: 0.8rem;
+            color: #00FF00;
+            margin-top: 4px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+        }
+        
+        /* Switch button */
+        .switch-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #ff0080, #ff8c00);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .switch-btn:hover {
+            transform: translateY(-1px);
+            box-s hadow: 0 3px 10px rgba(255, 0, 128, 0.3);
+        }
+        
+        /* ===== ANALYSIS MODE ===== */
+        .analysis-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 10px;
+        }
+        
+        .analysis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .analysis-title {
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff0080, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .analysis-section {
+            margin-bottom: 10px;
+        }
+        
+        .section-title {
+            color: #FFA500;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            padding-bottom: 3px;
+            border-bottom: 1px solid rgba(255, 165, 0, 0.3);
+        }
+        
+        /* Big/Small stats */
+        .stats-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        
+        .stat-label {
+            color: #a0a0c0;
+            font-size: 0.75rem;
+            width: 50px;
+        }
+        
+        .stat-bar-container {
+            flex: 1;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin: 0 10px;
+            overflow: hidden;
+        }
+        
+        .stat-bar {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .big-bar {
+            background: linear-gradient(90deg, #ff6b6b, #ff3333);
+        }
+        
+        .small-bar {
+            background: linear-gradient(90deg, #4ECDC4, #00ccaa);
+        }
+        
+        .stat-percentage {
+            color: #00FF00;
+            font-size: 0.75rem;
+            font-weight: bold;
+            width: 50px;
+            text-align: right;
+        }
+        
+        /* Number grid - FIXED: width বাড়ানো */
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px; /* gap কমানো */
+            margin-top: 8px;
+        }
+        
+        .number-card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 50%;
+            width: 42px; /* 40px থেকে 42px করা হয়েছে */
+            height: 42px; /* 40px থেকে 42px করা হয়েছে *
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            margin: 0 auto;
+            padding: 4px;
+            box-sizing: border-box;
+        }
+        
+        .number-value {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+            line-height: 1;
+            margin-top: 2px;
+        }
+        
+        .number-percentage {
+            color: #00FF00;
+            font-size: 0.6rem;
+            font-weight: bold;
+            margin-top: 1px;
+            position: relative;
+            z-index: 2;
+            line-height: 1;
+        }
+        
+        .number-card.hot {
+            border-color: #ff0080;
+            box-shadow: 0 0 8px rgba(255, 0, 128, 0.5);
+        }
+        
+        .number-card.cold {
+            border-color: #00c6ff;
+            box-shadow: 0 0 8px rgba(0, 198, 255, 0.5);
+        }
+        
+        /* Live Updating text - সাদা দাগ রিমুভ */
+        .live-updating {
+            text-align: center;
+            color: #00FF00;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            padding-top: 6px;
+            flex-shrink: 0;
+            font-family: 'Courier New', monospace;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .analysis-footer {
+            margin-top: auto;
+            padding-top: 8px;
+            /* border-top রিমুভ করা হয়েছে */
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        /* রেসপনসিভ */
+        @media (max-width: 768px) {
+            .prediction-overlay {
+                width: 260px;
+                height: 240px;
+                right: 10px;
+                top: 10px;
+            }
+            
+            .prediction-overlay.analysis-mode {
+                width: 260px;
+                height: 360px; /* কমপ্যাক্ট */
+            }
+            
+            .period-section {
+                top: 6px;
+                right: 6px;
+            }
+            
+            .login-card,
+            .game-selection-card {
+                padding: 25px 20px;
+            }
+            
+            .number-card {
+                width: 38px;
+                height: 38px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .prediction-overlay {
+                width: 240px;
+                height: 220px;
+                right: 8px;
+                top: 8px;
+            }
+            
+            .prediction-overlay.analysis-mode {
+                width: 240px;
+                height: 340px; /* কমপ্যাক্ট */
+            }
+            
+            .period-section {
+                top: 5px;
+                right: 5px;
+            }
+            
+            .login-container,
+            .game-selection-container {
+                padding: 0 10px;
+            }
+            
+            .login-title,
+            .game-title {
+                font-size: 1.5rem;
+            }
+            
+            .number-card {
+                width: 36px;
+                height: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+            <!-- লগিন পেজ -->
+        <div class="login-page">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <div class="login-logo">🔮</div>
+                        <h1 class="login-title">SCT FORHAD VIP </h1>
+                        <p class="login-subtitle">Advanced Prediction System</p>
+                    </div>
+                    
+                                        <div class="temp-access-alert">
+                        <h3>🎯 TEMPORARY ACCESS</h3>
+                        <p>Use temporary password</p>
+                        <p>Expires: 2026-01-29 09:21:42</p>
+                    </div>
+                                        
+                    <div class="device-code-box" id="deviceCodeSection">
+                        <span class="device-code-label">📱 YOUR DEVICE CODE</span>
+                        <div class="device-code-value" id="deviceCodeValue">
+                            VIPC00CD4C359EB                        </div>
+                        <button class="copy-btn" onclick="copyDeviceCode()">📋 Copy Code</button>
+                    </div>
+                    
+                                        
+                    <form class="login-form" method="POST">
+                        <div class="form-group">
+                            <label class="form-label">ENTER ACTIVATION CODE</label>
+                            <input type="text" name="activation_code" class="form-input" 
+                                   placeholder="Enter activation code" required>
+                        </div>
+                        
+                        <button type="submit" class="login-btn">🚀 ACCESS SYSTEM</button>
+                    </form>
+                    
+                    <div class="telegram-section">
+                        <a href="https://t.me/Jaramanager_2" target="_blank" class="telegram-link">
+                            📢 JOIN TELEGRAM
+                        </a>
+                    </div>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <span class="feature-icon">🎯</span>
+                            <span class="feature-text">Real-time</span>
+                        </div>
+                        <div class="feature-card">
+                            <span class="feature-icon">⏰</span>
+                            <span class="feature-text">Live Timer</span>
+                        </div>
+                        <div class="feature-card">
+                            <span class="feature-icon">📊</span>
+                            <span class="feature-text">Analysis</span>
+                        </div>
+                        <div class="feature-card">
+                            <span class="feature-icon">🔮</span>
+                            <span class="feature-text">Accurate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="credit-footer">
+                        By: <a href="@Rhkforhad" target="_blank" class="credit-link">@Rhkforhad</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        
+    <script>
+        function copyDeviceCode() {
+            const deviceCode = "VIPC00CD4C359EB";
+            const cleanCode = deviceCode.replace(/\s/g, '');
+            
+            navigator.clipboard.writeText(cleanCode).then(() => {
+                alert('Device code copied!');
+            }).catch(err => {
+                const textArea = document.createElement('textarea');
+                textArea.value = cleanCode;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Device code copied!');
+            });
+        }
+        
+        document.getElementById('deviceCodeSection')?.addEventListener('click', copyDeviceCode);
+    </script>
+</body>
+</html>
